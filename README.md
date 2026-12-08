@@ -100,7 +100,45 @@ watch the app account update. Unassign them and watch it deactivate.
   when the mapping is wrong.
 - A second SAML app that only works when the group mapping is right.
 
-### Phase 6 — Break-it labs (planned)
+### Phase 6 — MFA and Conditional Access (planned)
+
+- MFA enrollment for everyone — and what happens when someone loses
+  their factor.
+- Phishing-resistant options where they fit.
+- Conditional Access policies: per group, per app, per risk level, per
+  location.
+- Sign-in frequency and session controls.
+
+**Proof:** a user with no MFA enrolled gets blocked at sign-in; a
+sign-in from outside the usual location triggers step-up
+authentication.
+
+### Phase 7 — Detection (planned)
+
+- Reading the sign-in logs and the System Log like an investigator.
+- Risky sign-ins: impossible travel, unfamiliar locations, password
+  spray patterns.
+- Alerting on the identity changes that matter: admin role grants,
+  group membership changes, MFA resets.
+- Building a detection: alert when someone grants themselves privileged
+  access.
+
+**Proof:** trigger a risky sign-in and watch the alert fire — then
+trace it back through the logs to the exact event.
+
+### Phase 8 — Joiner, Mover, Leaver (planned)
+
+- Joiner: a new hire in AD flows to Okta and gets birthright access
+  automatically.
+- Mover: a department change moves access — new department access
+  granted, old access removed.
+- Leaver: disable in AD, revoke sessions, remove app access —
+  everywhere, at once.
+
+**Proof:** a mover keeps only their new department's access; a leaver
+cannot sign in anywhere, and their sessions are dead.
+
+### Phase 9 — Break-it labs (planned)
 
 Deliberate breakage, so learners practice troubleshooting the way it
 actually happens:
@@ -111,6 +149,11 @@ actually happens:
 - The free-plan license cap is hit — who stays Staged and who gets in.
 - Broker mode is on — the tile flow breaks in a confusing way.
 - Delegated auth and password push are both on — sign-in fails.
+- MFA fatigue: an attacker spams push approvals — does anyone approve?
+- A Conditional Access policy accidentally excludes the admin group.
+- A mover keeps their old department's access — a toxic combination
+  nobody notices.
+- A detection alert fires and nobody is watching.
 
 Each lab states the symptom and nothing else. The fix is yours to find,
 starting from the token or the import results — never by guessing.
