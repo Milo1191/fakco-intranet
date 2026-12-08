@@ -1,0 +1,137 @@
+# FACO — a fake enterprise you can build yourself
+
+FACO is a fictional company with a real identity setup. Build it yourself,
+in your own environment, and learn enterprise IAM by running it — not by
+reading about it.
+
+Every guide in this repo is a walkthrough with screenshots, not a code
+dump. You build each piece yourself and prove it works before moving on.
+
+## The layout
+
+```mermaid
+flowchart TB
+    subgraph OnPrem["On-prem — FACO HQ"]
+        AD["Active Directory<br/>fakco.lab<br/>Finance / HR / IT / Sales"]
+        DC["Domain Controller<br/>+ Okta AD Agent"]
+        AD --- DC
+    end
+    subgraph Okta["Okta — Identity Provider"]
+        DIR["Directory<br/>Users • Groups"]
+        POL["Sign-on Policies<br/>MFA"]
+        PROV["Provisioning<br/>SCIM • JIT"]
+    end
+    DC -->|"AD Agent sync<br/>(one-way)"| DIR
+    subgraph Apps["Applications"]
+        OIDC["OIDC App<br/>Cloudflare Worker + Access"]
+        SAML["SAML App<br/>JIT provisioning"]
+        SCIM["SCIM App<br/>Lifecycle sync"]
+        SAML2["SAML App 2<br/>Group mapping"]
+    end
+    DIR --> POL
+    POL --> OIDC
+    POL --> SAML
+    POL --> SAML2
+    PROV --> SCIM
+    DIR --> PROV
+    SAML -.->|"JIT: user created<br/>on first login"| DIR
+    SCIM -.->|"SCIM: create / update<br/>/ deactivate"| DIR
+```
+
+The idea: one company, one directory, one identity provider, and a
+handful of apps that each use identity differently. If you can run FACO,
+you understand how enterprise SSO and provisioning actually fit together.
+
+## What is in this repo
+
+| Area | Guide | What you build |
+| --- | --- | --- |
+| SSO | [sso/part-1-oidc-app](sso/part-1-oidc-app/) | A Cloudflare Worker behind Zero Trust Access with Okta as the identity provider, proving group membership flows through to the app. |
+| Directory sync | [syncing-on-prem-ad-to-okta](syncing-on-prem-ad-to-okta/) | On-prem Active Directory synced one-way into Okta with the AD Agent. |
+
+## The phases
+
+Build in order. Each phase ends with a proof — something you can see
+working — before you move on.
+
+### Phase 0 — Foundation
+
+Set up the company itself: the AD forest (`fakco.lab`), department OUs,
+users, and security groups. This is the source of truth everything else
+reads from.
+
+### Phase 1 — Directory sync ✅
+
+Sync on-prem AD into Okta with the AD Agent.
+**Guide:** [syncing-on-prem-ad-to-okta](syncing-on-prem-ad-to-okta/)
+**Proof:** disable a test user in AD and watch Okta deactivate them.
+
+### Phase 2 — SSO with OIDC ✅
+
+Put an app behind Cloudflare Access with Okta as the identity provider,
+and prove the group claim makes it all the way through to the app.
+**Guide:** [sso/part-1-oidc-app](sso/part-1-oidc-app/)
+**Proof:** the app page shows your group, e.g. `Group: test_FS_Sales`.
+
+### Phase 3 — SSO with SAML + JIT (planned)
+
+A second app that signs in with SAML instead of OIDC, with
+just-in-time provisioning: the first time a user signs in, their account
+is created in the app automatically from the SAML assertion — no manual
+account creation, no import.
+
+**Proof:** a brand-new user signs in once and lands in the app with an
+account that did not exist five minutes earlier.
+
+### Phase 4 — SCIM provisioning (planned)
+
+A third app that Okta manages over its whole lifecycle with SCIM: Okta
+creates the account when the user is assigned, updates it when their
+department changes, and deactivates it when they are unassigned or leave.
+
+**Proof:** move a user to a different department in AD, sync it, and
+watch the app account update. Unassign them and watch it deactivate.
+
+### Phase 5 — Policies and access (planned)
+
+- Sign-on policies per app and per group.
+- MFA: who has to use it, and when.
+- Group mapping: AD groups → Okta groups → app roles, and what happens
+  when the mapping is wrong.
+- A second SAML app that only works when the group mapping is right.
+
+### Phase 6 — Break-it labs (planned)
+
+Deliberate breakage, so learners practice troubleshooting the way it
+actually happens:
+
+- The group claim is missing from the token — find where it got lost.
+- The AD Agent goes offline — nothing syncs and nobody knows why.
+- A user fails to import — read the error instead of re-running.
+- The free-plan license cap is hit — who stays Staged and who gets in.
+- Broker mode is on — the tile flow breaks in a confusing way.
+- Delegated auth and password push are both on — sign-in fails.
+
+Each lab states the symptom and nothing else. The fix is yours to find,
+starting from the token or the import results — never by guessing.
+
+## Who this is for
+
+Anyone learning IAM hands-on: students, career changers, and engineers
+who want a lab that behaves like a real company instead of a toy demo.
+If you can build FACO, you can explain SSO, SAML, OIDC, SCIM, JIT, and
+directory sync from experience, not from slides.
+
+## Ground rules
+
+- **Build it yourself.** The guides walk you through every step with
+  screenshots. Nothing here is a script you run blind.
+- **Use placeholders.** Every guide uses `<your-okta-org>` and example
+  domains instead of real values, so nothing in this repo is tied to
+  anyone's real company.
+- **Prove each phase.** If you cannot show the proof step working, do
+  not move on — the next phase builds on it.
+
+## License
+
+MIT — do what you want with it, just keep the license notice.
