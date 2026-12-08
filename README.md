@@ -158,6 +158,33 @@ actually happens:
 Each lab states the symptom and nothing else. The fix is yours to find,
 starting from the token or the import results — never by guessing.
 
+### Phase 10 — Capstone: run FACO end to end (planned)
+
+Put all of Phases 0–9 together and run the company: a new hire joins,
+moves departments, gets MFA and Conditional Access, triggers a detection,
+and leaves — with everything working.
+
+**Proof:** the full lifecycle runs without a manual fix anywhere.
+
+## Phases 11–20 — The Azure Entra level (planned)
+
+The same company, rebuilt bigger on Microsoft Entra ID. Entra ID
+replaces Okta as the identity provider, and every phase from 0–9 gets
+its enterprise-scale counterpart:
+
+- Hybrid identity: AD Connect syncing on-prem AD to Entra ID.
+- Entra enterprise apps with SAML and OIDC, and SCIM provisioning from
+  Entra.
+- Conditional Access in Entra, including risk-based policies.
+- Identity Protection and risky sign-in detection.
+- Privileged Identity Management (PIM) for just-in-time admin access.
+- Access reviews and entitlement management.
+- Detection with Microsoft Sentinel, built on the Entra sign-in logs.
+- Joiner, mover, leaver at enterprise scale, with lifecycle workflows.
+
+Same ground rules: build it yourself, prove each phase, placeholders
+instead of real values.
+
 ## Who this is for
 
 Anyone learning IAM hands-on: students, career changers, and engineers
