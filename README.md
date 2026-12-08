@@ -166,7 +166,30 @@ and leaves — with everything working.
 
 **Proof:** the full lifecycle runs without a manual fix anywhere.
 
-## Phases 11–20 — The Azure Entra level (planned)
+## Phases 11–20 — Advanced IAM: governance, PKI, and privileged access (planned)
+
+The deeper IAM ground — the stuff that separates an admin from an
+engineer:
+
+- Access certifications: managers and owners review who has access,
+  and prove it.
+- PKI and certificate lifecycle: AD CS, issuing and revoking
+  certificates, certificate-based authentication, and what happens when
+  a cert expires.
+- Privileged access management: vaulting admin credentials, session
+  recording, and least privilege for the people who hold the keys.
+- Just-in-time admin: standing access goes away — admins elevate for a
+  task, for a limited time, with approval and an audit trail.
+- Secrets management: where apps and services keep their credentials,
+  and how they rotate.
+- Workload identity: service accounts, managed identities, and apps
+  talking to apps without a human password in the middle.
+- Identity governance: entitlement management, separation of duties,
+  and proving the right people have the right access.
+- Directory health: finding and cleaning up the orphans, the stale
+  groups, and the direct access that should not exist.
+
+## Phases 21–30 — The Azure Entra level (planned)
 
 The same company, rebuilt bigger on Microsoft Entra ID. Entra ID
 replaces Okta as the identity provider, and every phase from 0–9 gets
@@ -181,6 +204,19 @@ its enterprise-scale counterpart:
 - Access reviews and entitlement management.
 - Detection with Microsoft Sentinel, built on the Entra sign-in logs.
 - Joiner, mover, leaver at enterprise scale, with lifecycle workflows.
+
+## Phases 31+ — Automation (planned)
+
+Once the company works by hand, make it run itself:
+
+- Lifecycle automation: joiner, mover, leaver flows that run without a
+  ticket.
+- Provisioning and deprovisioning driven by HR and directory changes.
+- Certificate renewal and secrets rotation on a schedule, not a memory.
+- Detection response: an alert fires, and the response starts
+  automatically.
+- Infrastructure as code: the whole FACO setup described in Terraform
+  and PowerShell, so it can be rebuilt from scratch.
 
 Same ground rules: build it yourself, prove each phase, placeholders
 instead of real values.
